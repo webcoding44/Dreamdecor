@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --color-cream: #f8eee8;
+  --color-blush: #f1d9d0;
+  --color-rose: #e9b7b0;
+  --color-plum: #3b1a2a;
+  --color-wine: #5f1b27;
+  --color-wine-dark: #3f121b;
+  --color-gold: #c99a52;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #f8eee8;
+  color: #3b1a2a;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e9b7b0;
+  color: #3f121b;
+}
+
+/* ---------- buttons ---------- */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-101%);
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+  background: var(--sweep, #d9877f);
+}
+.btn-sweep:hover::before {
+  transform: translateX(0);
+}
+.btn-sweep .arrow {
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.btn-sweep:hover .arrow {
+  transform: translateX(4px);
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+.shine:hover::after {
+  left: 130%;
+}
+
+/* ---------- nav link underline ---------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.foot-link {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s, transform 0.3s;
+}
+.foot-link:hover {
+  color: #f2c4bd;
+  transform: translateX(5px);
+}
+
+/* ---------- petals ---------- */
+.petal {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 16px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffe3e3, #f0a6b5);
+  opacity: 0.85;
+  filter: drop-shadow(0 2px 4px rgba(120, 40, 70, 0.25));
+  pointer-events: none;
+}
+
+/* ---------- pulse ring (hotspots) ---------- */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, #fff 0%, #ffd9d2 25%, #fff 50%, #ffd9d2 75%, #fff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
