@@ -9,10 +9,19 @@ import Lookbook from "./components/Lookbook";
 import Featured from "./components/Featured";
 import Atmosphere from "./components/Atmosphere";
 import Footer from "./components/Footer";
+import { StorePage, type PageKey } from "./pages/StorePages";
+
+function pageFromHash(): PageKey | null {
+  const route = window.location.hash.slice(1);
+  if (!route || route === "top") return "home";
+  if (route === "shop" || route === "collections" || route === "inspiration" || route === "about") return route;
+  return null;
+}
 
 export default function App() {
   const [cart, setCart] = useState(2);
   const [wish, setWish] = useState(0);
+  const [page, setPage] = useState<PageKey>(() => pageFromHash() ?? "home");
 
   useEffect(() => {
     gsap.fromTo(
@@ -27,6 +36,21 @@ export default function App() {
     const t = setTimeout(() => ScrollTrigger.refresh(), 800);
     return () => clearTimeout(t);
   }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const nextPage = pageFromHash();
+      if (nextPage) setPage(nextPage);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(refresh);
+  }, [page]);
 
   const addToCart = useCallback((from: HTMLElement) => {
     const target = document.getElementById("cart-icon");
@@ -64,14 +88,23 @@ export default function App() {
       <Loader />
       <Cursor />
       <div className="progress fixed inset-x-0 top-0 z-[90] h-[3px] origin-left bg-gradient-to-r from-[#e9b7b0] via-[#c99a52] to-[#a33243]" />
-      <Navbar cartCount={cart} wishCount={wish} />
-      <main>
-        <Hero />
-        <Categories />
-        <Lookbook />
-        <Featured onAdd={addToCart} onWish={(l) => setWish((w) => Math.max(0, w + (l ? 1 : -1)))} />
-        <Atmosphere />
-      </main>
+      <Navbar cartCount={cart} wishCount={wish} activePage={page} />
+      {page === "home" ? (
+        <main>
+          <Hero />
+          <Categories />
+          <Lookbook />
+          <Featured onAdd={addToCart} onWish={(l) => setWish((w) => Math.max(0, w + (l ? 1 : -1)))} />
+          <Atmosphere />
+        </main>
+      ) : (
+        <StorePage
+          key={page}
+          page={page}
+          onAdd={addToCart}
+          onWish={(l) => setWish((w) => Math.max(0, w + (l ? 1 : -1)))}
+        />
+      )}
       <Footer />
     </div>
   );

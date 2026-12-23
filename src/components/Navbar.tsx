@@ -2,11 +2,25 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "../lib/gsap";
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
 import Magnetic from "./Magnetic";
+import type { PageKey } from "../pages/StorePages";
 
-const links = ["Home", "Shop", "Collections", "Inspiration", "About"];
+const links: { label: string; href: string; page: PageKey }[] = [
+  { label: "Home", href: "#top", page: "home" },
+  { label: "Shop", href: "#shop", page: "shop" },
+  { label: "Collections", href: "#collections", page: "collections" },
+  { label: "Inspiration", href: "#inspiration", page: "inspiration" },
+  { label: "About", href: "#about", page: "about" },
+];
 
-export default function Navbar({ cartCount, wishCount }: { cartCount: number; wishCount: number }) {
-  const [active, setActive] = useState("Home");
+export default function Navbar({
+  cartCount,
+  wishCount,
+  activePage,
+}: {
+  cartCount: number;
+  wishCount: number;
+  activePage: PageKey;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
@@ -56,17 +70,13 @@ export default function Navbar({ cartCount, wishCount }: { cartCount: number; wi
         </a>
 
         <ul className="hidden items-center gap-10 text-[12px] font-medium tracking-wide lg:flex">
-          {links.map((l) => (
-            <li key={l} className="nav-item">
+          {links.map((link) => (
+            <li key={link.page} className="nav-item">
               <a
-                href="#top"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActive(l);
-                }}
-                className={`nav-link py-1 ${active === l ? "is-active" : ""}`}
+                href={link.href}
+                className={`nav-link py-1 ${activePage === link.page ? "is-active" : ""}`}
               >
-                {l}
+                {link.label}
               </a>
             </li>
           ))}
@@ -127,17 +137,16 @@ export default function Navbar({ cartCount, wishCount }: { cartCount: number; wi
         }`}
       >
         <ul className="flex flex-col gap-1 px-6 py-4 text-white">
-          {links.map((l) => (
-            <li key={l}>
+          {links.map((link) => (
+            <li key={link.page}>
               <a
-                href="#top"
+                href={link.href}
                 onClick={() => {
-                  setActive(l);
                   setOpen(false);
                 }}
-                className={`block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 ${active === l ? "bg-white/10" : ""}`}
+                className={`block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 ${activePage === link.page ? "bg-white/10" : ""}`}
               >
-                {l}
+                {link.label}
               </a>
             </li>
           ))}

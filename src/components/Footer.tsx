@@ -21,9 +21,9 @@ const features = [
 ];
 
 const cols = [
-  { h: "Shop", l: ["All Products", "New Arrivals", "Best Sellers", "Sale"] },
-  { h: "About", l: ["Our Story", "Sustainability", "Artisans", "Press"] },
-  { h: "Help", l: ["FAQs", "Shipping", "Returns", "Contact"] },
+  { h: "Shop", l: [["All Products", "#shop"], ["New Arrivals", "#shop"], ["Best Sellers", "#shop"], ["Sale", "#shop"]] },
+  { h: "Discover", l: [["Collections", "#collections"], ["Inspiration", "#inspiration"], ["Our Story", "#about"], ["Sustainability", "#about"]] },
+  { h: "Help", l: [["FAQs", "#about"], ["Shipping", "#about"], ["Returns", "#about"], ["Contact", "#about"]] },
 ];
 
 export default function Footer() {
@@ -107,10 +107,10 @@ export default function Footer() {
             <div key={c.h} className="fc">
               <h4 className="mb-3 text-[11.5px] font-semibold">{c.h}</h4>
               <ul className="space-y-2 text-[11px] text-white/70">
-                {c.l.map((x) => (
-                  <li key={x}>
-                    <a href="#top" className="foot-link">
-                      {x}
+                {c.l.map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} className="foot-link">
+                    {label}
                     </a>
                   </li>
                 ))}
